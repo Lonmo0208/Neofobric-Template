@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "templatemod",
+	"version": "${version}",
+	"name": "Template Mod",
+	"description": "NeoFobric mod template: one codebase using both Fabric API and NeoForge API. NeoForge identity plus Fabric identity, loaded in parallel.",
+	"authors": [
+		"NeoFobric community"
+	],
+	"contact": {
+		"homepage": "https://github.com/Lonmo0208/Neofobric"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/template-mod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.template.TemplateFabricHooks"
+		],
+		"client": [
+			"com.example.template.TemplateModClient"
+		]
+	},
+	"mixins": [
+		"template-mod.mixins.json",
+		{
+			"config": "template-mod.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

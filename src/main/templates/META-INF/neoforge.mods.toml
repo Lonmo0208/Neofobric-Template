@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+issueTrackerURL="https://github.com/Lonmo0208/Neofobric-Template/issues"
+
+# license is hard-required metadata for FML and must sit at the top level (same as the official MDK)
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors=["NeoFobric community"]
+description='''
+NeoFobric mod template: one codebase using both Fabric API and NeoForge API.
+NeoForge identity (this file) + Fabric identity (fabric.mod.json), loaded in parallel by NeoFobric's dual loaders.
+'''
+
+# Mixin configs can be registered with FML (NeoForge side) here:
+#[[mixins]]
+#config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Note: fabricloader/fabric-api are intentionally NOT declared here. Fabric-side runtime
+# dependencies are resolved by the fabric-loader on the NeoFobric bridge side (the depends block
+# in fabric.mod.json covers that side only). FML never sees them while loading the NeoForge
+# identity, so declaring them would only break the dependency check.
